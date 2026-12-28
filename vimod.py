@@ -2,7 +2,8 @@
 """Sets up VIModLoader and its GTA VI mods on a jailbroken PS5, from your computer.
 
     python vimod.py 192.168.1.50                          VIModLoader and Kerosene
-    python vimod.py --next                                the next mod that is not on the PS5 yet
+    python vimod.py --choose                              pick the mods you want from a list
+    python vimod.py --next                                install the next one you picked
     python vimod.py --mods kerosene,supergta,emotes       more mods (the address is remembered)
     python vimod.py --mods all                            all but the 3.7 GB car pack
     python vimod.py --add SomeMod.zip                     any other mod you downloaded
@@ -73,14 +74,20 @@ MODS = {
 }
 BY_NAME = {"kerosene": "kerosene", "homestead": "homestead", "fightclub": "fight.?club", "vise": "vise-runner",
            "supergta": "supergta", "emotes": "vi.?emotes"}
-# The order --next goes in: a file that shows the mod was sent, and how to try it.
+# What --choose offers: a file that shows the mod was sent, and how to try it. The order is the suggested one.
 ORDER = {
-    "kerosene": ("Kerosene.asi", "On foot, press R1 + D-pad left."),
-    "supergta": ("SuperGTA/", "Press R1 + D-pad up and choose Powers. Then R1 + L1 takes off."),
-    "emotes": ("VI-Emotes/", "On foot, hold D-pad left, pick one with the right stick and let go."),
-    "fightclub": ("fight_club.dll", "After 10 PM in the game, go to one of its three places on the map and talk to Abel."),
-    "homestead": ("homestead.dll", "On foot, hold L3 + R3 for a second or two."),
-    "realcars": ("Real Vehicles Pack/", "Wait for \"Mods ready. You can open the game now.\" first. Then look at the cars around you."),
+    "kerosene": ("Kerosene.asi", "On foot, press R1 + D-pad left.",
+        "mod menu: vehicles, people, weapons, objects"),
+    "supergta": ("SuperGTA/", "Press R1 + D-pad up and choose Powers. Then R1 + L1 takes off.",
+        "superhero powers: flying, heat vision, punches"),
+    "emotes": ("VI-Emotes/", "On foot, hold D-pad left, pick one with the right stick and let go.",
+        "emote wheel"),
+    "fightclub": ("fight_club.dll", "After 10 PM in the game, go to one of its three places on the map and talk to Abel.",
+        "fight nights after 10 PM; lowers the frame rate"),
+    "homestead": ("homestead.dll", "On foot, hold L3 + R3 for a second or two.",
+        "buy and furnish houses"),
+    "realcars": ("Real Vehicles Pack/", "Wait for \"Mods ready. You can open the game now.\" first. Then look at the cars around you.",
+        "real car models; 3.7 GB download"),
 }
 OTHERS = ("leonida", "malice", "mission-replay", "openleonida", "vicetuner", "ps5debug")
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -448,12 +455,49 @@ def installed(saved, ip):
     done = saved.setdefault("installed", {})
     if ip not in done:
         sent = saved.get("sent", {}).get(ip, {})
-        done[ip] = [m for m, (mark, _) in ORDER.items() if any(path.startswith(f"{REMOTE}/{mark}") for path in sent)]
+        done[ip] = [m for m, (mark, _, _) in ORDER.items() if any(path.startswith(f"{REMOTE}/{mark}") for path in sent)]
     return done[ip]
 
 
+def read_choice(text):
+    """The mods named in it, by number or by name, in that order."""
+    names, picked = list(ORDER), []
+    for word in text.replace(",", " ").lower().split():
+        if word == "all":
+            picked += names
+        elif word in ORDER:
+            picked.append(word)
+        elif word.isdecimal() and 1 <= int(word) <= len(names):
+            picked.append(names[int(word) - 1])
+        else:
+            raise Problem(f"{word} is not one of: {', '.join(names)}, all, or a number from 1 to {len(names)}.")
+    return list(dict.fromkeys(picked))
+
+
+def choose(saved, ip, text=""):
+    """Asks which mods --next should install, unless `text` says so already, and remembers it."""
+    have = installed(saved, ip)
+    if not text:
+        print("Which mods do you want?\n")
+        for i, (m, (_, _, about)) in enumerate(ORDER.items(), 1):
+            print(f"  {i}. {m:<10} {about}" + ("  [installed]" if m in have else ""))
+        print()
+    while True:
+        try:
+            picked = read_choice(text or input("Numbers or names, in the order you want them, or all: "))
+            if picked:
+                break
+        except Problem as e:
+            if text:
+                raise
+            print(e)
+    saved["chosen"] = picked
+    save(saved)
+    print("Your list: " + ", ".join(m + (" (installed)" if m in have else "") for m in picked))
+
+
 def next_mod(saved, ip):
-    return next((m for m in ORDER if m not in installed(saved, ip)), None)
+    return next((m for m in saved.get("chosen", ORDER) if m not in installed(saved, ip)), None)
 
 
 def check():
@@ -475,7 +519,8 @@ def main():
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument("ip", nargs="?", help="the PS5's address (Settings > Network > View Connection Status)")
     ask.add_argument("--mods", help="which, with commas: " + ", ".join(MODS) + ", all, or none")
-    ask.add_argument("--next", action="store_true", help="the next mod that is not on the PS5 yet: " + ", ".join(ORDER))
+    ask.add_argument("--next", action="store_true", help="install the next mod you picked that is not on the PS5 yet")
+    ask.add_argument("--choose", nargs="?", const="", metavar="MODS", help="pick the mods for --next: from a list, or with commas: " + ", ".join(ORDER))
     ask.add_argument("--add", type=Path, nargs="+", default=[], help="zips of other mods")
     ask.add_argument("--newest", action="store_true", help="the newest versions, not the tested ones")
     ask.add_argument("--usb", type=Path, help="write to this USB drive, not to the PS5")
@@ -486,6 +531,8 @@ def main():
     args = ask.parse_args()
     if args.next and (args.mods or args.add or args.usb or args.start):
         ask.error("--next goes alone (or with --newest)")
+    if args.choose is not None and (args.next or args.mods or args.add or args.usb or args.start):
+        ask.error("--choose goes alone; run --next after it")
     if args.check:
         return check()
     saved = load()
@@ -515,11 +562,16 @@ def main():
         console.close()
         return
 
+    if args.choose is not None:
+        choose(saved, ip, args.choose)
+        return print(f"Close GTA VI and run {CMD} --next to install the next one." if next_mod(saved, ip) else "They are all on the PS5 already.")
     if args.next:
+        if "chosen" not in saved:
+            choose(saved, ip)
         args.mods = next_mod(saved, ip)
         if not args.mods:
-            return print("Every supported mod is on the PS5 already.")
-        print(f"Next mod: {args.mods}. GTA VI has to be closed.")
+            return print(f"Every mod you picked is on the PS5. To pick more: {CMD} --choose")
+        print(f"Next mod: {args.mods} ({saved['chosen'].index(args.mods) + 1} of {len(saved['chosen'])}). GTA VI has to be closed.")
 
     if args.start and not (args.mods or args.add):
         return ask_and_start(ip)
@@ -587,6 +639,9 @@ def main():
             for m in good:
                 if m in ORDER:
                     print(f"  {m}: {ORDER[m][1]}")
+            if args.next:
+                left = next_mod(saved, ip)
+                print(f"\nAfter that, close the game and run {CMD} --next for {left}." if left else "\nThat was the last mod you picked.")
         elif not failed:
             print(f"\nIf VIModLoader is not running yet: {CMD} --start. Then open GTA VI.")
     if failed:

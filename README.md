@@ -54,15 +54,23 @@ It writes `datos` to `/data/vp_mode` on the PS5. VIModLoader then goes in throug
 
 ## Add more mods
 
-Close GTA VI, then run:
+Pick the mods you want from a list:
+
+```sh
+python3 vimod.py --choose
+```
+
+Type their numbers or names in the order you want them, or `all`. Then close GTA VI and run:
 
 ```sh
 python3 vimod.py --next
 ```
 
-It installs the next mod you don't have and tells you how to try it. You only need to start VIModLoader again after the PS5 restarts.
+It installs the next mod on your list and tells you how to try it. Test it in the game, close the game and run the same command again until your list is done. One mod at a time makes it easy to see which one causes a problem. Run `--choose` again whenever you want a different list. It doesn't remove mods that are already on the PS5; do that on VIModLoader's page there.
 
-| Order | Mod | Version | How to open it |
+You only need to start VIModLoader again after the PS5 restarts.
+
+| Number | Mod | Version | How to open it |
 |---|---|---|---|
 | 1 | [Kerosene](https://github.com/ACDevkit/Kerosene) | 0.14.5-alpha | R1 + D-pad left |
 | 2 | [SuperGTA](https://github.com/iDannyMZ/SuperGTA) | 1.2.11 | R1 + D-pad up, then choose **Powers** |
@@ -77,8 +85,9 @@ These are the versions VIModLoader's author tested. With this script, only Keros
 
 | Command | What it does |
 |---|---|
-| `--next` | Install the next supported mod |
-| `--mods supergta,emotes` | Install the mods you name: `kerosene`, `supergta`, `emotes`, `fightclub`, `homestead`, `realcars`, `vise`, or `all` (everything but `realcars`) |
+| `--choose` | Pick the mods you want from a list. Or name them: `--choose supergta,homestead` |
+| `--next` | Install the next mod on your list. Asks for the list if you haven't picked one |
+| `--mods supergta,emotes` | Install the mods you name, all at once: `kerosene`, `supergta`, `emotes`, `fightclub`, `homestead`, `realcars`, `vise`, or `all` (everything but `realcars`) |
 | `--add SomeMod.zip` | Install another mod you downloaded. It may work, work in part or crash |
 | `--start` | Start VIModLoader. Asks first |
 | `--log` | Save VIModLoader's log, which is in Spanish, and explain it in English |
