@@ -11,10 +11,10 @@ This is an unofficial helper. VIModLoader and the mods are other people's work, 
 
 | Game version | Firmware | Status |
 |---|---|---|
-| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on: VIModLoader beta 0.34 and Kerosene work |
+| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on: Kerosene works with VIModLoader beta 0.34, and SuperGTA, VI Emotes, Fight Club VI and Homestead load. The script now installs beta 0.35, which VIModLoader's author tested on this version and firmware |
 | 01.003.001 | 14.40 | VIModLoader's README: a user got Kerosene running |
 | 01.002.001 | 14.42 | VIModLoader's README: a user reports that beta 0.34 works |
-| 01.002.001 | 13.42 | VIModLoader's README: worked before beta 0.33, not tried since |
+| 01.002.001 | 13.42 | VIModLoader's README: tested with an earlier build of beta 0.35 |
 
 With any other game version, the game opens without mods. Your game version is under **Options > Information** on the game's icon, and your firmware is in **Settings > System > System Software**.
 
@@ -76,10 +76,10 @@ You only need to start VIModLoader again after the PS5 restarts.
 | 2 | [SuperGTA](https://github.com/iDannyMZ/SuperGTA) | 1.2.11 | R1 + D-pad up, then choose **Powers** |
 | 3 | [VI Emotes](https://github.com/skicarver522/VI-Emotes) | 1.2.1 | Hold D-pad left, on foot |
 | 4 | [Fight Club VI](https://github.com/eyedeuh/Fight-Club-VI) | 0.3.13-beta | After 10 PM, go to one of its places on the map and talk to Abel |
-| 5 | [Homestead](https://git.gtahub.st/seven/homestead) | 0.3.1 | Hold L3 + R3 for a second or two, on foot |
+| 5 | [Homestead](https://git.gtahub.st/seven/homestead) | 0.5.3 | On foot, press the touchpad in, keep it pressed and press Options. Needs VIModLoader beta 0.35 |
 | 6 | [Real Vehicles Pack](https://github.com/Politohh/gta6-real-vehicles-pack) | 1.0.0-wip | Replaces the game's cars. 3.7 GB download; have about 10 GB free on the PS5 |
 
-These are the versions VIModLoader's author tested. With this script, only Kerosene has been confirmed on a console so far. [VISE](https://github.com/letilav0/VISE) 1.1.0 is added when a mod needs it.
+These are the versions VIModLoader's author tested. With this script, Kerosene is confirmed in the game; the others have not been confirmed working yet. [VISE](https://github.com/letilav0/VISE) 1.1.0 is added when a mod needs it.
 
 ## All commands
 
@@ -107,6 +107,7 @@ The script remembers your PS5's address and sends only new or changed files.
 | A download fails | Download the .zip from the mod's page and use `--add` |
 | `CERTIFICATE_VERIFY_FAILED` on a Mac | Run `open /Applications/Python*/Install\ Certificates.command` |
 | You want to change VIModLoader's version | Restart the PS5 first. Replacing it while it runs has shut consoles down |
+| Homestead says homes are unavailable, or its menu closes at once | Use Homestead 0.5.3 with VIModLoader beta 0.35. Version 0.3.1 has a bug late in the story, and 0.4.0 and newer need beta 0.35 |
 
 ## What the script does on your PS5
 

@@ -45,9 +45,9 @@ MOD_SAVES = "/data/viceport/saves"                # VIModLoader keeps what mods 
 FTP_PORTS = (2121, 2120)                         # ftpsrv, zftpd
 MANAGER_PORT, REPLAY_PORT = 8084, 9896
 
-LOADER = "VImodloader-beta-0.34.elf"
-LOADER_URL = "https://raw.githubusercontent.com/flashierpeak/VIModLoader/beta-0.34/release/" + LOADER
-LOADER_SHA = "e948602097457f4ec28e6c4441d1a21c15420f08d686d206eda8ceced46df7a7"
+LOADER = "VImodloader-beta-0.35.elf"
+LOADER_URL = "https://raw.githubusercontent.com/flashierpeak/VIModLoader/beta-0.35/release/" + LOADER
+LOADER_SHA = "109bceaea5ec764fa9100afa64ea76562937f2bf2061e9a7a59815a15a640e8d"
 
 # The official ftpsrv 0.23 does not know firmware 14.42 and stops at once there. This one knows it.
 FTPSRV = "ftpsrv-drakmor_1.16.2-ng.elf"
@@ -61,7 +61,7 @@ MODS = {
     "kerosene": dict(api=GITHUB + "ACDevkit/Kerosene", page="https://github.com/ACDevkit/Kerosene/releases", tag="v0.14.5-alpha",
                      asset=r"Kerosene-.*victory-darner\.zip", find="Kerosene.asi", take=["Kerosene.asi", "Kerosene/"], to=""),
     "homestead": dict(api="https://git.gtahub.st/api/v1/repos/seven/homestead", page="https://git.gtahub.st/seven/homestead/releases",
-                      tag="0.3.1", asset=r"Homestead-v?[\d.]+\.zip", find="homestead.dll", take=["homestead.dll", "Homestead/"], to=""),
+                      tag="0.5.3", asset=r"Homestead-v?[\d.]+\.zip", find="homestead.dll", take=["homestead.dll", "Homestead/"], to=""),
     "fightclub": dict(api=GITHUB + "eyedeuh/Fight-Club-VI", page="https://github.com/eyedeuh/Fight-Club-VI/releases", tag="v0.3.13-beta",
                       asset=r"(?!.*LARP).*\.zip", find="fight_club.dll", take=["fight_club.dll", "FightClub/"], to=""),
     "vise": dict(api=GITHUB + "letilav0/VISE", page="https://github.com/letilav0/VISE/releases", tag="v1.1.0",
@@ -85,7 +85,7 @@ ORDER = {
         "emote wheel"),
     "fightclub": ("fight_club.dll", "After 10 PM in the game, go to one of its three places on the map and talk to Abel.",
         "fight nights after 10 PM; lowers the frame rate"),
-    "homestead": ("homestead.dll", "On foot, hold L3 + R3 for a second or two.",
+    "homestead": ("homestead.dll", "On foot, press the touchpad in, keep it pressed and press Options.",
         "buy and furnish houses"),
     "realcars": ("Real Vehicles Pack/", "Wait for \"Mods ready. You can open the game now.\" first. Then look at the cars around you.",
         "real car models; 3.7 GB download"),
@@ -511,7 +511,7 @@ def check():
     try:
         with fetch(GITHUB + "flashierpeak/VIModLoader/releases?per_page=1", "application/json") as answer:
             tag = json.load(answer)[0]["tag_name"]
-        print(f"VIModLoader: {tag}" + ("" if tag in LOADER else "  <- newer than this script's (beta 0.34)"))
+        print(f"VIModLoader: {tag}" + ("" if tag in LOADER else "  <- newer than this script's (beta 0.35)"))
     except (OSError, ValueError, LookupError) as e:
         print(f"VIModLoader: could not look ({e})")
     for name, mod in MODS.items():
