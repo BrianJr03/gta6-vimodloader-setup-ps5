@@ -90,7 +90,7 @@ These are the versions VIModLoader's author tested. With this script, only Keros
 | `--mods supergta,emotes` | Install the mods you name, all at once: `kerosene`, `supergta`, `emotes`, `fightclub`, `homestead`, `realcars`, `vise`, or `all` (everything but `realcars`) |
 | `--add SomeMod.zip` | Install another mod you downloaded. It may work, work in part or crash |
 | `--start` | Start VIModLoader. Asks first |
-| `--log` | Save VIModLoader's log, which is in Spanish, and explain it in English |
+| `--log` | Save VIModLoader's log, which is in Spanish, and explain it in English. Also saves the logs that mods such as Homestead write |
 | `--check` | Look for newer versions |
 | `--newest` | Use the newest versions, not the tested ones |
 | `--usb E:\` | Put the mods on a USB drive, not on the PS5 |

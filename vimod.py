@@ -41,6 +41,7 @@ WORK = HERE / "vimod-files"
 SAVED = WORK / "settings.json"
 REMOTE = "/data/GTAVI-MODS"
 MODE_FILE = "/data/vp_mode"
+MOD_SAVES = "/data/viceport/saves"                # VIModLoader keeps what mods write here: a/b.log as a+b.log
 FTP_PORTS = (2121, 2120)                         # ftpsrv, zftpd
 MANAGER_PORT, REPLAY_PORT = 8084, 9896
 
@@ -429,6 +430,12 @@ MEANS = [   # newest first in the log; the first one found from the end is what 
 ]
 
 
+def mod_logs(data):
+    """The logs of the mods' own that VIModLoader says it kept."""
+    found = re.findall(r"guardado(?: en disco)?: ([\w./ -]+\.log) \(", (data or b"").decode("utf-8", "replace"))
+    return [name for name in dict.fromkeys(found) if ".." not in name]
+
+
 def explain(text):
     best = max(((text.rfind(word), says) for word, says in MEANS), default=(-1, ""))
     lines = [best[1] if best[0] >= 0 else "No known message in it. If you did not open GTA VI yet, do that first."]
@@ -525,7 +532,7 @@ def main():
     ask.add_argument("--newest", action="store_true", help="the newest versions, not the tested ones")
     ask.add_argument("--usb", type=Path, help="write to this USB drive, not to the PS5")
     ask.add_argument("--start", action="store_true", help="send VIModLoader now")
-    ask.add_argument("--log", action="store_true", help="save the log")
+    ask.add_argument("--log", action="store_true", help="save VIModLoader's log and the mods' own")
     ask.add_argument("--check", action="store_true", help="look for newer versions")
     ask.add_argument("--data-mode", choices=["on", "off"], help="VIModLoader's \"datos\" setting, for games it does not recognise; does nothing else")
     args = ask.parse_args()
@@ -549,11 +556,17 @@ def main():
     if args.log:
         console = Console(ip)
         data = console.get(REMOTE + "/VIModLoader.log")
+        theirs = {name: console.get(f"{MOD_SAVES}/{name.replace('/', '+')}") for name in mod_logs(data)}
         console.close()
         if data is None:
             raise Problem(f"there is no log yet. Send VIModLoader first: {CMD} --start")
         (HERE / "VIModLoader-log.txt").write_bytes(data)
-        print("Saved VIModLoader-log.txt next to this script.")
+        print("Saved next to this script: VIModLoader-log.txt")
+        for name, text in theirs.items():
+            if text is not None:
+                file = PurePosixPath(name).stem + "-log.txt"
+                (HERE / file).write_bytes(text)
+                print(f"  and the mod's own log: {file}")
         print("\n".join(explain(data.decode("utf-8", "replace"))))
         return
     if args.data_mode:
