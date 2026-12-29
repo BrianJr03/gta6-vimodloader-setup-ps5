@@ -11,7 +11,7 @@ This is an unofficial helper. VIModLoader and the mods are other people's work, 
 
 | Game version | Firmware | Status |
 |---|---|---|
-| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on and VIModLoader beta 0.35: Kerosene, SuperGTA, VI Emotes, Fight Club VI and Homestead work together |
+| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on and VIModLoader beta 0.35: Kerosene, SuperGTA, VI Emotes, Fight Club VI and Homestead work together, and the Real Vehicles Pack works too |
 | 01.003.001 | 14.40 | VIModLoader's README: a user got Kerosene running |
 | 01.002.001 | 14.42 | VIModLoader's README: a user reports that beta 0.34 works |
 | 01.002.001 | 13.42 | VIModLoader's README: tested with an earlier build of beta 0.35 |
