@@ -79,7 +79,7 @@ You only need to start VIModLoader again after the PS5 restarts.
 | 5 | [Homestead](https://git.gtahub.st/seven/homestead) | 0.5.3 | On foot, press the touchpad in, keep it pressed and press Options. Needs VIModLoader beta 0.35 |
 | 6 | [Real Vehicles Pack](https://github.com/Politohh/gta6-real-vehicles-pack) | 1.0.0-wip | Replaces the game's cars. 3.7 GB download; have about 10 GB free on the PS5 |
 
-These are the versions VIModLoader's author tested. The first five are also confirmed with this script, all installed at once. The Real Vehicles Pack is still being tested.
+These are the versions VIModLoader's author tested. All six are also confirmed with this script on a PS5.
 
 Known gaps on PS5:
 
