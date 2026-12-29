@@ -11,7 +11,7 @@ This is an unofficial helper. VIModLoader and the mods are other people's work, 
 
 | Game version | Firmware | Status |
 |---|---|---|
-| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on: Kerosene works with VIModLoader beta 0.34, and SuperGTA, VI Emotes, Fight Club VI and Homestead load. The script now installs beta 0.35, which VIModLoader's author tested on this version and firmware |
+| 01.003.001 | 14.42 | **Tested with this script** on a backup copy (PPSA38500), with "datos" on and VIModLoader beta 0.35: Kerosene, SuperGTA, VI Emotes, Fight Club VI and Homestead work together |
 | 01.003.001 | 14.40 | VIModLoader's README: a user got Kerosene running |
 | 01.002.001 | 14.42 | VIModLoader's README: a user reports that beta 0.34 works |
 | 01.002.001 | 13.42 | VIModLoader's README: tested with an earlier build of beta 0.35 |
@@ -79,7 +79,15 @@ You only need to start VIModLoader again after the PS5 restarts.
 | 5 | [Homestead](https://git.gtahub.st/seven/homestead) | 0.5.3 | On foot, press the touchpad in, keep it pressed and press Options. Needs VIModLoader beta 0.35 |
 | 6 | [Real Vehicles Pack](https://github.com/Politohh/gta6-real-vehicles-pack) | 1.0.0-wip | Replaces the game's cars. 3.7 GB download; have about 10 GB free on the PS5 |
 
-These are the versions VIModLoader's author tested. With this script, Kerosene is confirmed in the game; the others have not been confirmed working yet. [VISE](https://github.com/letilav0/VISE) 1.1.0 is added when a mod needs it.
+These are the versions VIModLoader's author tested. The first five are also confirmed with this script, all installed at once. The Real Vehicles Pack has not been tried with it yet.
+
+Known gaps on PS5:
+
+- **SuperGTA:** its camera zoom and gore effects turn themselves off, and some effect models may be missing. You may see "the models will not show up".
+- **Homestead:** beds, the gym and the phone app don't work.
+- **Fight Club VI:** lower frame rate and no cash prizes.
+
+[VISE](https://github.com/letilav0/VISE) 1.1.0 is added when a mod needs it.
 
 ## All commands
 
